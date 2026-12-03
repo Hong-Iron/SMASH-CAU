@@ -4874,6 +4874,8 @@ if (CFG.hub) { const h = $('hub-link'); h.href = CFG.hub; h.hidden = false; }
 
 // ---- visit counter events (GoatCounter, no cookies): only share, support and hub clicks, never per weapon
 function gcEvent(path) {
+  // 후원 클릭은 어느 게임에서 눌렀는지 이름에 남긴다 (통계는 이벤트 이름마다 title을 하나만 둔다)
+  if (CFG.code && /^(support|cheer|share-cheer)-(kakaopay|toss|bmc)$/.test(path)) path += `/${CFG.code}`;
   try { const g = window.goatcounter; if (g && g.count) g.count({ path, title: CFG.code || '', event: true }); } catch (e) { /* blocked by the browser */ }
 }
 [['share-inapp-go', 'inapp-open-browser'], ['share', 'share-open'], ['share-kakao', 'share-kakao'], ['share-insta', 'share-insta'], ['share-save', 'share-save'], ['share-copy', 'share-copy'],
